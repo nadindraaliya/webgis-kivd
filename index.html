@@ -1414,9 +1414,11 @@
                     });
                 }
 
-                // 2. Cari alamat / kecamatan di sekitar Depok via Nominatim OSM
+              // 2. Cari alamat / kecamatan di area Kota Depok (anti nyasar ke Sleman/Jogja!)
                 try {
-                    const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=id&q=${encodeURIComponent(q + ' Depok')}`;
+                    // Viewbox Kota Depok: left=106.68, top=-6.29, right=106.96, bottom=-6.47
+                    const viewbox = '106.68,-6.29,106.96,-6.47';
+                    const url = `https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=id&viewbox=${viewbox}&bounded=1&q=${encodeURIComponent(q)}`;
                     const res = await fetch(url);
                     const data = await res.json();
                     data.forEach(place => {
