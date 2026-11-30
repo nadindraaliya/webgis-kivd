@@ -762,14 +762,22 @@
             height: 5px;
             margin: 0;
         }
-		/* --- Mobile Compact Mode (Search Icon & Stacked Layers Icon Only) --- */
+		/* --- Mobile Compact Mode (Clean Icons, Auto-Hide Header, Visible Scale) --- */
         @media (max-width: 768px) {
+            body.mobile-panel-open .floating-header,
+            body.mobile-panel-open .restore-header-btn {
+                transform: translateX(-50%) translateY(-220%) !important;
+                opacity: 0 !important;
+                pointer-events: none !important;
+            }
+
             .floating-header {
                 top: 16px !important;
                 max-width: calc(100vw - 124px) !important;
                 padding: 8px 12px !important;
                 gap: 8px !important;
                 border-radius: 16px !important;
+                z-index: 1001 !important;
             }
 
             .floating-header .eyebrow {
@@ -788,12 +796,13 @@
                 font-size: 10px !important;
             }
 
-            /* Search jadi tombol kaca pembesar bulat di kiri atas */
+            /* Search: ikon kaca pembesar di kiri atas */
             .search-widget {
                 top: 16px !important;
                 left: 16px !important;
                 width: 40px !important;
                 max-width: 40px !important;
+                z-index: 1015 !important;
                 transition: width 0.25s ease, max-width 0.25s ease;
             }
 
@@ -813,7 +822,7 @@
             .search-widget.mobile-expanded {
                 width: calc(100vw - 32px) !important;
                 max-width: calc(100vw - 32px) !important;
-                z-index: 1005 !important;
+                z-index: 1020 !important;
             }
 
             .search-widget.mobile-expanded .search-box {
@@ -824,11 +833,12 @@
                 gap: 8px !important;
             }
 
-            /* Tombol Legenda & Layer jadi ikon tumpukan layer saja di kanan atas */
+            /* Layer & Legenda: ikon tumpukan layer tajam di kanan atas */
             .leaflet-top.leaflet-right,
             body.header-hidden .leaflet-top.leaflet-right {
                 top: 16px !important;
                 right: 16px !important;
+                z-index: 1020 !important;
             }
 
             .leaflet-control-layers:not(.leaflet-control-layers-expanded) {
@@ -837,6 +847,8 @@
                 height: 40px !important;
                 padding: 0 !important;
                 border-radius: 999px !important;
+                display: inline-flex !important;
+                align-items: center !important;
                 justify-content: center !important;
             }
 
@@ -846,6 +858,7 @@
                 height: 40px !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                background: transparent !important;
                 background-image: none !important;
                 display: inline-flex !important;
                 align-items: center !important;
@@ -857,37 +870,92 @@
             }
 
             .mobile-layers-glyph {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 15px;
-                color: var(--text-dark);
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: 20px;
+                height: 20px;
+                color: #0f172a;
+                pointer-events: none;
             }
 
             .leaflet-control-layers.leaflet-control-layers-expanded .mobile-layers-glyph {
-                display: none;
+                display: none !important;
             }
 
             .leaflet-control-layers.leaflet-control-layers-expanded {
+                position: relative;
+                z-index: 1025 !important;
                 max-width: calc(100vw - 32px) !important;
-                max-height: 62vh !important;
-                min-width: 240px !important;
+                max-height: 68vh !important;
+                min-width: 245px !important;
+                margin-top: 0 !important;
             }
 
-            /* Jarak bawah biar tombol navigasi & info tidak numpuk */
+            /* Bar navigasi tengah bawah */
             .leaflet-top.leaflet-left,
             body.header-hidden .leaflet-top.leaflet-left {
-                bottom: 56px !important;
+                bottom: 58px !important;
             }
 
+            /* Tombol Info jadi ikon 'i' bulat saja tanpa teks Konteks Peta */
             .info-widget {
-                bottom: 14px !important;
+                bottom: 58px !important;
                 left: 16px !important;
+                z-index: 1012 !important;
             }
 
             .info-toggle-btn {
-                padding: 6px 11px !important;
-                font-size: 11px !important;
+                width: 36px !important;
+                height: 36px !important;
+                padding: 0 !important;
+                border-radius: 999px !important;
+                justify-content: center !important;
+                gap: 0 !important;
+            }
+
+            .info-toggle-btn span {
+                display: none !important;
+            }
+
+            .info-toggle-btn i {
+                font-size: 14px !important;
+                margin: 0 !important;
+            }
+
+            /* Skala peta tetap tampil jelas di kiri bawah */
+            .leaflet-bottom.leaflet-left {
+                display: block !important;
+                bottom: 14px !important;
+                left: 16px !important;
+                z-index: 1010 !important;
+            }
+
+            .leaflet-control-scale {
+                display: block !important;
+                margin: 0 !important;
+            }
+
+            .leaflet-control-scale-line {
+                display: block !important;
+                font-size: 10px !important;
+                padding: 3px 8px !important;
+            }
+
+            /* Attribution kecil di kanan bawah */
+            .leaflet-bottom.leaflet-right {
+                bottom: 14px !important;
+                right: 16px !important;
+                z-index: 1009 !important;
+            }
+
+            .leaflet-control-attribution {
+                font-size: 9px !important;
+                padding: 2px 7px !important;
+                max-width: calc(100vw - 140px);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
         }
 
@@ -1749,7 +1817,7 @@
                 });
             });
         }
-		// --- Mobile expand/collapse untuk Search Icon & Stacked Layers Icon ---
+		// --- Mobile expand/collapse untuk Search, Layers (auto-hide header), & SVG Layer Icon ---
         (function initMobileCompactControls() {
             const widgetEl = document.getElementById('searchWidget');
             const boxEl = widgetEl ? widgetEl.querySelector('.search-box') : null;
@@ -1759,36 +1827,63 @@
                 return window.innerWidth <= 768;
             }
 
+            function syncMobileHeaderState() {
+                if (!isMobileViewport()) {
+                    document.body.classList.remove('mobile-panel-open');
+                    return;
+                }
+                const searchOpen = widgetEl && widgetEl.classList.contains('mobile-expanded');
+                const layersEl = document.querySelector('.leaflet-control-layers');
+                const layersOpen = layersEl && layersEl.classList.contains('leaflet-control-layers-expanded');
+                document.body.classList.toggle('mobile-panel-open', Boolean(searchOpen || layersOpen));
+            }
+
             if (boxEl && inputEl) {
                 boxEl.addEventListener('click', function (e) {
                     if (!isMobileViewport()) return;
                     if (!widgetEl.classList.contains('mobile-expanded')) {
                         e.stopPropagation();
                         widgetEl.classList.add('mobile-expanded');
+                        syncMobileHeaderState();
                         setTimeout(() => inputEl.focus(), 80);
                     }
                 });
             }
 
             document.addEventListener('click', function (e) {
-                if (!isMobileViewport() || !widgetEl) return;
-                if (widgetEl.classList.contains('mobile-expanded') && !widgetEl.contains(e.target)) {
+                if (!isMobileViewport()) return;
+                if (widgetEl && widgetEl.classList.contains('mobile-expanded') && !widgetEl.contains(e.target)) {
                     widgetEl.classList.remove('mobile-expanded');
                     if (typeof searchResults !== 'undefined') {
                         searchResults.classList.remove('open');
                     }
                 }
+                setTimeout(syncMobileHeaderState, 10);
             });
 
-            // Pasang ikon layer bertumpuk (fa-layer-group) di tombol toggle layer
+            // Pasang ikon SVG tumpukan layer (stacked layers) yang tegas & jelas
             const layerToggleLink = document.querySelector('.leaflet-control-layers-toggle');
             if (layerToggleLink && !layerToggleLink.querySelector('.mobile-layers-glyph')) {
                 const glyph = document.createElement('span');
                 glyph.className = 'mobile-layers-glyph';
-                glyph.innerHTML = '<i class="fas fa-layer-group"></i>';
+                glyph.innerHTML =
+                    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                        '<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>' +
+                        '<polyline points="2 17 12 22 22 17"></polyline>' +
+                        '<polyline points="2 12 12 17 22 12"></polyline>' +
+                    '</svg>';
                 layerToggleLink.appendChild(glyph);
             }
-        })();
+
+            const layersContainer = document.querySelector('.leaflet-control-layers');
+            if (layersContainer) {
+                layersContainer.addEventListener('click', function () {
+                    setTimeout(syncMobileHeaderState, 10);
+                });
+            }
+
+            window.addEventListener('resize', syncMobileHeaderState);
+        })();	
         var scale = L.control.scale({
             metric: true,
             imperial: false,
