@@ -1552,6 +1552,67 @@
             }
         }, 150);
 		
+		// --- Fix hover/reset opacity (paksa nurut slider & checkbox) ---
+        function applyErosionStyleToSingleLayer(target) {
+            if (!target || typeof layer_TingkatKerawananErosi_1 === 'undefined') return;
+            var props = target.feature && target.feature.properties ? target.feature.properties : {};
+            var kelas = String(props['klas_erosi'] || '');
+            var show = activeErosionClasses[kelas] !== false;
+
+            if (!show) {
+                target.setStyle({
+                    stroke: false,
+                    fill: false,
+                    fillOpacity: 0,
+                    interactive: false
+                });
+            } else {
+                target.setStyle({
+                    stroke: false,
+                    fill: true,
+                    fillOpacity: erosionLayerOpacity,
+                    fillColor: getErosionColor(kelas),
+                    interactive: true
+                });
+            }
+        }
+
+        resetErosiStyle = function (e) {
+            applyErosionStyleToSingleLayer(e && e.target);
+        };
+
+        var origHighlightFeature = highlightFeature;
+        highlightFeature = function (e) {
+            var target = e && e.target;
+            var isErosi = target &&
+                typeof layer_TingkatKerawananErosi_1 !== 'undefined' &&
+                layer_TingkatKerawananErosi_1.hasLayer(target);
+
+            if (isErosi) {
+                var kelasErosi = target.feature && target.feature.properties
+                    ? String(target.feature.properties['klas_erosi'] || '')
+                    : '';
+                if (kelasErosi && activeErosionClasses[kelasErosi] === false) {
+                    return;
+                }
+                highlightLayer = target;
+                highlightLayer.setStyle({
+                    fillColor: 'rgba(255, 255, 0, 1.00)',
+                    fillOpacity: Math.min(1, Math.max(0.1, erosionLayerOpacity + 0.15))
+                });
+                return;
+            }
+            origHighlightFeature(e);
+        };
+
+        if (typeof layer_TingkatKerawananErosi_1 !== 'undefined') {
+            layer_TingkatKerawananErosi_1.eachLayer(function (lyr) {
+                lyr.off('mouseout');
+                lyr.on('mouseout', function (ev) {
+                    applyErosionStyleToSingleLayer(ev.target);
+                });
+            });
+        }
         var scale = L.control.scale({
             metric: true,
             imperial: false,
