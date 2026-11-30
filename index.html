@@ -762,6 +762,140 @@
             height: 5px;
             margin: 0;
         }
+		/* --- Mobile Compact Mode (Search Icon & Stacked Layers Icon Only) --- */
+        @media (max-width: 768px) {
+            .floating-header {
+                top: 16px !important;
+                max-width: calc(100vw - 124px) !important;
+                padding: 8px 12px !important;
+                gap: 8px !important;
+                border-radius: 16px !important;
+            }
+
+            .floating-header .eyebrow {
+                font-size: 8px !important;
+                letter-spacing: 0.9px !important;
+            }
+
+            .floating-header h1 {
+                font-size: 11px !important;
+                line-height: 1.25 !important;
+            }
+
+            .header-toggle-btn {
+                width: 24px !important;
+                height: 24px !important;
+                font-size: 10px !important;
+            }
+
+            /* Search jadi tombol kaca pembesar bulat di kiri atas */
+            .search-widget {
+                top: 16px !important;
+                left: 16px !important;
+                width: 40px !important;
+                max-width: 40px !important;
+                transition: width 0.25s ease, max-width 0.25s ease;
+            }
+
+            .search-widget:not(.mobile-expanded) .search-box {
+                width: 40px !important;
+                height: 40px !important;
+                padding: 0 !important;
+                justify-content: center !important;
+                gap: 0 !important;
+            }
+
+            .search-widget:not(.mobile-expanded) .search-box input,
+            .search-widget:not(.mobile-expanded) .search-clear-btn {
+                display: none !important;
+            }
+
+            .search-widget.mobile-expanded {
+                width: calc(100vw - 32px) !important;
+                max-width: calc(100vw - 32px) !important;
+                z-index: 1005 !important;
+            }
+
+            .search-widget.mobile-expanded .search-box {
+                width: 100% !important;
+                height: 40px !important;
+                padding: 0 12px !important;
+                justify-content: flex-start !important;
+                gap: 8px !important;
+            }
+
+            /* Tombol Legenda & Layer jadi ikon tumpukan layer saja di kanan atas */
+            .leaflet-top.leaflet-right,
+            body.header-hidden .leaflet-top.leaflet-right {
+                top: 16px !important;
+                right: 16px !important;
+            }
+
+            .leaflet-control-layers:not(.leaflet-control-layers-expanded) {
+                width: 40px !important;
+                min-width: 40px !important;
+                height: 40px !important;
+                padding: 0 !important;
+                border-radius: 999px !important;
+                justify-content: center !important;
+            }
+
+            .leaflet-control-layers:not(.leaflet-control-layers-expanded) a.leaflet-control-layers-toggle {
+                width: 40px !important;
+                min-width: 40px !important;
+                height: 40px !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background-image: none !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            .leaflet-control-layers:not(.leaflet-control-layers-expanded) .layer-toggle-label {
+                display: none !important;
+            }
+
+            .mobile-layers-glyph {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 15px;
+                color: var(--text-dark);
+            }
+
+            .leaflet-control-layers.leaflet-control-layers-expanded .mobile-layers-glyph {
+                display: none;
+            }
+
+            .leaflet-control-layers.leaflet-control-layers-expanded {
+                max-width: calc(100vw - 32px) !important;
+                max-height: 62vh !important;
+                min-width: 240px !important;
+            }
+
+            /* Jarak bawah biar tombol navigasi & info tidak numpuk */
+            .leaflet-top.leaflet-left,
+            body.header-hidden .leaflet-top.leaflet-left {
+                bottom: 56px !important;
+            }
+
+            .info-widget {
+                bottom: 14px !important;
+                left: 16px !important;
+            }
+
+            .info-toggle-btn {
+                padding: 6px 11px !important;
+                font-size: 11px !important;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-layers-glyph {
+                display: none !important;
+            }
+        }
         </style>
         <title>Persebaran Rumah Sakit terhadap Tingkat Kerawanan Erosi di Kota Depok</title>
     </head>
@@ -1615,6 +1749,46 @@
                 });
             });
         }
+		// --- Mobile expand/collapse untuk Search Icon & Stacked Layers Icon ---
+        (function initMobileCompactControls() {
+            const widgetEl = document.getElementById('searchWidget');
+            const boxEl = widgetEl ? widgetEl.querySelector('.search-box') : null;
+            const inputEl = document.getElementById('mapSearchInput');
+
+            function isMobileViewport() {
+                return window.innerWidth <= 768;
+            }
+
+            if (boxEl && inputEl) {
+                boxEl.addEventListener('click', function (e) {
+                    if (!isMobileViewport()) return;
+                    if (!widgetEl.classList.contains('mobile-expanded')) {
+                        e.stopPropagation();
+                        widgetEl.classList.add('mobile-expanded');
+                        setTimeout(() => inputEl.focus(), 80);
+                    }
+                });
+            }
+
+            document.addEventListener('click', function (e) {
+                if (!isMobileViewport() || !widgetEl) return;
+                if (widgetEl.classList.contains('mobile-expanded') && !widgetEl.contains(e.target)) {
+                    widgetEl.classList.remove('mobile-expanded');
+                    if (typeof searchResults !== 'undefined') {
+                        searchResults.classList.remove('open');
+                    }
+                }
+            });
+
+            // Pasang ikon layer bertumpuk (fa-layer-group) di tombol toggle layer
+            const layerToggleLink = document.querySelector('.leaflet-control-layers-toggle');
+            if (layerToggleLink && !layerToggleLink.querySelector('.mobile-layers-glyph')) {
+                const glyph = document.createElement('span');
+                glyph.className = 'mobile-layers-glyph';
+                glyph.innerHTML = '<i class="fas fa-layer-group"></i>';
+                layerToggleLink.appendChild(glyph);
+            }
+        })();
         var scale = L.control.scale({
             metric: true,
             imperial: false,
