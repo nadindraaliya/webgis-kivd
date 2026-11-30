@@ -762,7 +762,7 @@
             height: 5px;
             margin: 0;
         }
-		/* --- Mobile Compact Mode (Clean Icons, Auto-Hide Header, Aligned Controls & Bottom-Right Scale) --- */
+	/* --- Mobile Compact Mode (Aligned Info + Nav + Scale Row, Centered Attribution Below) --- */
         @media (max-width: 768px) {
             body.mobile-panel-open .floating-header,
             body.mobile-panel-open .restore-header-btn {
@@ -892,38 +892,17 @@
                 margin-top: 0 !important;
             }
 
-            /* Bar navigasi (+ - home lokasi ruler) naik sejajar tinggi dengan tombol Info */
-            .leaflet-top.leaflet-left,
-            body.header-hidden .leaflet-top.leaflet-left {
-                top: auto !important;
-                bottom: 58px !important;
-                left: 50% !important;
-                transform: translateX(-50%) !important;
-                height: 36px !important;
-                padding: 2px 6px !important;
-                z-index: 1012 !important;
-            }
-
-            .leaflet-top.leaflet-left .leaflet-control-zoom a,
-            .leaflet-top.leaflet-left .custom-nav-control a,
-            .leaflet-top.leaflet-left .leaflet-control-measure a.leaflet-control-measure-toggle {
-                width: 30px !important;
-                height: 30px !important;
-                line-height: 30px !important;
-                font-size: 12px !important;
-            }
-
-            /* Tombol Info jadi ikon 'i' bulat saja sejajar tinggi dengan bar navigasi */
+            /* 1. Tombol Info (i) di kiri sejajar baris kontrol bawah */
             .info-widget {
                 top: auto !important;
-                bottom: 58px !important;
-                left: 16px !important;
+                bottom: 42px !important;
+                left: 12px !important;
                 z-index: 1012 !important;
             }
 
             .info-toggle-btn {
-                width: 36px !important;
-                height: 36px !important;
+                width: 34px !important;
+                height: 34px !important;
                 padding: 0 !important;
                 border-radius: 999px !important;
                 justify-content: center !important;
@@ -935,54 +914,98 @@
             }
 
             .info-toggle-btn i {
-                font-size: 14px !important;
+                font-size: 13px !important;
                 margin: 0 !important;
             }
 
             .info-card {
-                margin-bottom: 6px;
+                position: fixed;
+                bottom: 84px;
+                left: 12px;
+                right: 12px;
+                width: auto !important;
+                max-width: calc(100vw - 24px) !important;
+                margin-bottom: 0;
             }
 
-            /* Skala peta ke kanan bawah KHUSUS layar HP */
-            .leaflet-control-scale {
-                position: fixed !important;
-                right: 16px !important;
-                bottom: 14px !important;
-                left: auto !important;
+            /* 2. Panel Zoom/Home/Lokasi/Ruler di tengah sejajar baris kontrol bawah */
+            .leaflet-top.leaflet-left,
+            body.header-hidden .leaflet-top.leaflet-left {
                 top: auto !important;
-                margin: 0 !important;
+                bottom: 42px !important;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                height: 34px !important;
+                padding: 2px 5px !important;
                 z-index: 1012 !important;
+            }
+
+            .leaflet-top.leaflet-left .leaflet-control-zoom a,
+            .leaflet-top.leaflet-left .custom-nav-control a,
+            .leaflet-top.leaflet-left .leaflet-control-measure a.leaflet-control-measure-toggle {
+                width: 28px !important;
+                height: 28px !important;
+                line-height: 28px !important;
+                font-size: 11px !important;
+            }
+
+            /* 3. Skala peta di kanan sejajar baris kontrol bawah */
+            .leaflet-bottom.leaflet-left {
                 display: block !important;
+                top: auto !important;
+                bottom: 42px !important;
+                left: auto !important;
+                right: 12px !important;
+                z-index: 1012 !important;
+            }
+
+            .leaflet-bottom.leaflet-left .leaflet-control {
+                margin: 0 !important;
+            }
+
+            .leaflet-control-scale {
+                display: block !important;
+                margin: 0 !important;
             }
 
             .leaflet-control-scale-line {
-                display: block !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                height: 34px !important;
+                min-width: 56px !important;
                 font-size: 10px !important;
-                padding: 3px 8px !important;
+                padding: 0 10px !important;
+                border-radius: 999px !important;
                 margin: 0 !important;
             }
 
-            /* Attribution geser dikit ke atas skala di HP biar gak numpuk */
+            /* 4. Attribution (qgis2web · Leaflet · QGIS | Map data © Google) di paling bawah rata tengah */
             .leaflet-bottom.leaflet-right {
                 top: auto !important;
-                bottom: 40px !important;
-                right: 16px !important;
-                left: auto !important;
-                z-index: 1010 !important;
+                bottom: 8px !important;
+                left: 50% !important;
+                right: auto !important;
+                transform: translateX(-50%) !important;
+                z-index: 1011 !important;
+                display: flex !important;
+                justify-content: center !important;
+                width: max-content;
+                max-width: calc(100vw - 24px);
+            }
+
+            .leaflet-bottom.leaflet-right .leaflet-control {
+                margin: 0 !important;
             }
 
             .leaflet-control-attribution {
-                font-size: 8.5px !important;
-                padding: 2px 7px !important;
-                max-width: calc(100vw - 32px);
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-        }
-        @media (min-width: 769px) {
-            .mobile-layers-glyph {
-                display: none !important;
+                font-size: 9px !important;
+                padding: 3px 9px !important;
+                text-align: center !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                max-width: calc(100vw - 24px) !important;
             }
         }
         </style>
