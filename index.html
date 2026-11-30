@@ -1943,29 +1943,40 @@
 
             window.addEventListener('resize', syncMobileHeaderState);
         })();	
-		// --- Zoom awal lebih pas di layar HP tanpa mengubah tampilan laptop ---
+		// --- Zoom & posisi Depok pas di tengah layar HP (termasuk saat klik Home, anti 10km/5km bolak-balik) ---
         (function tuneMobileInitialZoom() {
             function isMobileScreen() {
-                return window.innerWidth <= 768;
+                return window.innerWidth <= 768 && typeof map !== 'undefined';
             }
 
-            function applyMobileZoomIfNeeded() {
-                if (!isMobileScreen() || typeof map === 'undefined') return;
-                // Geser sedikit ke atas (-0.012 lat) dan zoom +1 level biar Depok lebih penuh & gak ketutup bar bawah
-                var currentCenter = map.getCenter();
-                var targetCenter = [currentCenter.lat - 0.012, currentCenter.lng];
-                map.setView(targetCenter, Math.min(map.getMaxZoom(), map.getZoom() + 1), { animate: false });
+            function getMobileDepokView() {
+                // Titik tengah Kota Depok dengan sedikit kompensasi agar pas di tengah area kosong HP
+                var targetCenter = [-6.382, 106.818];
+                var baseZoom = map.getBoundsZoom(initialBounds, false);
+                var targetZoom = Math.min(map.getMaxZoom(), baseZoom + 1);
+                return { center: targetCenter, zoom: targetZoom };
             }
 
-            setTimeout(applyMobileZoomIfNeeded, 120);
+            function applyMobileCenteredView() {
+                if (!isMobileScreen()) return;
+                var v = getMobileDepokView();
+                map.stop();
+                map.setView(v.center, v.zoom, { animate: false });
+            }
 
-            // Kalau tombol Home diklik di HP, ikut nge-zoom pas juga
+            // Override aksi klik tombol Home khusus di layar HP agar langsung ke posisi tengah pas (5 km)
             var homeBtns = document.querySelectorAll('.custom-nav-control a[title*="Reset"]');
             homeBtns.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    setTimeout(applyMobileZoomIfNeeded, 140);
-                });
+                btn.addEventListener('click', function (e) {
+                    if (!isMobileScreen()) return;
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    applyMobileCenteredView();
+                }, true);
             });
+
+            // Terapkan sekali setelah initial fitBounds selesai
+            setTimeout(applyMobileCenteredView, 150);
         })();
         var scale = L.control.scale({
             metric: true,
