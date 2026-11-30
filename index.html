@@ -762,7 +762,12 @@
             height: 5px;
             margin: 0;
         }
-	/* --- Mobile Compact Mode (Aligned Info + Nav + Scale Row, Centered Attribution Below) --- */
+	/* --- Desktop: Pastikan ikon SVG mobile TIDAK PERNAH muncul di laptop --- */
+        .mobile-layers-glyph {
+            display: none !important;
+        }
+
+        /* --- Mobile Compact Mode (Clean Icons, Auto-Hide Header, Aligned Bottom Row + Attribution Below) --- */
         @media (max-width: 768px) {
             body.mobile-panel-open .floating-header,
             body.mobile-panel-open .restore-header-btn {
@@ -833,7 +838,7 @@
                 gap: 8px !important;
             }
 
-            /* Layer & Legenda: ikon tumpukan layer tajam di kanan atas */
+            /* Layer & Legenda: ikon tumpukan layer tajam HANYA di HP */
             .leaflet-top.leaflet-right,
             body.header-hidden .leaflet-top.leaflet-right {
                 top: 16px !important;
@@ -869,13 +874,13 @@
                 display: none !important;
             }
 
-            .mobile-layers-glyph {
+            .leaflet-control-layers:not(.leaflet-control-layers-expanded) .mobile-layers-glyph {
                 display: inline-flex !important;
                 align-items: center !important;
                 justify-content: center !important;
-                width: 20px;
-                height: 20px;
-                color: #0f172a;
+                width: 20px !important;
+                height: 20px !important;
+                color: #0f172a !important;
                 pointer-events: none;
             }
 
@@ -892,12 +897,16 @@
                 margin-top: 0 !important;
             }
 
-            /* 1. Tombol Info (i) di kiri sejajar baris kontrol bawah */
+            /* === BARIS KONTROL BAWAH (SEJAJAR 3 ELEMEN DI bottom: 44px) === */
+
+            /* 1. Tombol Info (i) di kiri (sejajar bottom: 44px!) */
             .info-widget {
+                position: fixed !important;
                 top: auto !important;
-                bottom: 42px !important;
+                bottom: 44px !important;
                 left: 12px !important;
-                z-index: 1012 !important;
+                z-index: 1014 !important;
+                margin: 0 !important;
             }
 
             .info-toggle-btn {
@@ -919,25 +928,26 @@
             }
 
             .info-card {
-                position: fixed;
-                bottom: 84px;
-                left: 12px;
-                right: 12px;
+                position: fixed !important;
+                bottom: 86px !important;
+                left: 12px !important;
+                right: 12px !important;
                 width: auto !important;
                 max-width: calc(100vw - 24px) !important;
-                margin-bottom: 0;
+                margin: 0 !important;
             }
 
-            /* 2. Panel Zoom/Home/Lokasi/Ruler di tengah sejajar baris kontrol bawah */
+            /* 2. Panel Zoom/Home/Lokasi/Ruler di tengah (sejajar bottom: 44px!) */
             .leaflet-top.leaflet-left,
             body.header-hidden .leaflet-top.leaflet-left {
+                position: fixed !important;
                 top: auto !important;
-                bottom: 42px !important;
+                bottom: 44px !important;
                 left: 50% !important;
                 transform: translateX(-50%) !important;
                 height: 34px !important;
                 padding: 2px 5px !important;
-                z-index: 1012 !important;
+                z-index: 1014 !important;
             }
 
             .leaflet-top.leaflet-left .leaflet-control-zoom a,
@@ -949,14 +959,16 @@
                 font-size: 11px !important;
             }
 
-            /* 3. Skala peta di kanan sejajar baris kontrol bawah */
+            /* 3. Skala peta di kanan (sejajar bottom: 44px!) */
             .leaflet-bottom.leaflet-left {
+                position: fixed !important;
                 display: block !important;
                 top: auto !important;
-                bottom: 42px !important;
+                bottom: 44px !important;
                 left: auto !important;
                 right: 12px !important;
-                z-index: 1012 !important;
+                z-index: 1014 !important;
+                margin: 0 !important;
             }
 
             .leaflet-bottom.leaflet-left .leaflet-control {
@@ -980,18 +992,20 @@
                 margin: 0 !important;
             }
 
-            /* 4. Attribution (qgis2web · Leaflet · QGIS | Map data © Google) di paling bawah rata tengah */
+            /* === BARIS PALING BAWAH: Attribution rata tengah & tidak kepotong === */
             .leaflet-bottom.leaflet-right {
+                position: fixed !important;
                 top: auto !important;
-                bottom: 8px !important;
+                bottom: 12px !important;
                 left: 50% !important;
                 right: auto !important;
                 transform: translateX(-50%) !important;
-                z-index: 1011 !important;
+                z-index: 1013 !important;
                 display: flex !important;
                 justify-content: center !important;
-                width: max-content;
-                max-width: calc(100vw - 24px);
+                width: auto !important;
+                max-width: calc(100vw - 24px) !important;
+                margin: 0 !important;
             }
 
             .leaflet-bottom.leaflet-right .leaflet-control {
@@ -1000,7 +1014,8 @@
 
             .leaflet-control-attribution {
                 font-size: 9px !important;
-                padding: 3px 9px !important;
+                line-height: 1.2 !important;
+                padding: 3px 10px !important;
                 text-align: center !important;
                 white-space: nowrap !important;
                 overflow: hidden !important;
