@@ -1943,6 +1943,30 @@
 
             window.addEventListener('resize', syncMobileHeaderState);
         })();	
+		// --- Zoom awal lebih pas di layar HP tanpa mengubah tampilan laptop ---
+        (function tuneMobileInitialZoom() {
+            function isMobileScreen() {
+                return window.innerWidth <= 768;
+            }
+
+            function applyMobileZoomIfNeeded() {
+                if (!isMobileScreen() || typeof map === 'undefined') return;
+                // Geser sedikit ke atas (-0.012 lat) dan zoom +1 level biar Depok lebih penuh & gak ketutup bar bawah
+                var currentCenter = map.getCenter();
+                var targetCenter = [currentCenter.lat - 0.012, currentCenter.lng];
+                map.setView(targetCenter, Math.min(map.getMaxZoom(), map.getZoom() + 1), { animate: false });
+            }
+
+            setTimeout(applyMobileZoomIfNeeded, 120);
+
+            // Kalau tombol Home diklik di HP, ikut nge-zoom pas juga
+            var homeBtns = document.querySelectorAll('.custom-nav-control a[title*="Reset"]');
+            homeBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    setTimeout(applyMobileZoomIfNeeded, 140);
+                });
+            });
+        })();
         var scale = L.control.scale({
             metric: true,
             imperial: false,
